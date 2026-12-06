@@ -1,0 +1,15 @@
+{
+  "name": "venta-celulares",
+  "version": "1.0.0",
+  "description": "CRUD de venta de teléfonos celulares con Node.js, Express, Handlebars",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Alexis Hernandez",
+  "dependencies": {
+    "express": "^4.21.2",
+    "hbs": "^4.2.0",
+    "mariadb": "^3.4.0"
+  }
+}

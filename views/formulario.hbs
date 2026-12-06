@@ -1,0 +1,41 @@
+<div class="caja-formulario">
+  <h2>{{title}}</h2>
+
+  {{#if errores}}
+    <ul class="errores-servidor">
+      {{#each errores}}
+        <li>{{this}}</li>
+      {{/each}}
+    </ul>
+  {{/if}}
+
+  <form id="formCelular" method="POST" action="{{accion}}" novalidate>
+
+    <label for="marca">Marca</label>
+    <input type="text" id="marca" name="marca" value="{{celular.marca}}" placeholder="Ej. Samsung">
+    <small class="error" id="errorMarca"></small>
+
+    <label for="modelo">Modelo</label>
+    <input type="text" id="modelo" name="modelo" value="{{celular.modelo}}" placeholder="Ej. Galaxy A55">
+    <small class="error" id="errorModelo"></small>
+
+    <label for="color">Color</label>
+    <input type="text" id="color" name="color" value="{{celular.color}}" placeholder="Ej. Negro">
+    <small class="error" id="errorColor"></small>
+
+    <label for="almacenamiento">Almacenamiento (GB)</label>
+    <input type="number" id="almacenamiento" name="almacenamiento" value="{{celular.almacenamiento}}" placeholder="Ej. 128">
+    <small class="error" id="errorAlmacenamiento"></small>
+
+    <label for="precio">Precio</label>
+    <input type="number" step="0.01" id="precio" name="precio" value="{{celular.precio}}" placeholder="Ej. 7999">
+    <small class="error" id="errorPrecio"></small>
+
+    <div class="acciones">
+      <button type="submit" class="boton guardar">{{boton}}</button>
+      <a href="/celulares" class="boton">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+<script src="/js/validaciones.js"></script>

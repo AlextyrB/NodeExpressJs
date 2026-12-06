@@ -1,0 +1,34 @@
+{{#if mensaje}}
+  <div class="mensaje {{tipo}}" id="mensaje">
+    <span>{{mensaje}}</span>
+    <button type="button" class="cerrar" id="btnCerrarMensaje">✕</button>
+  </div>
+{{/if}}
+
+<div class="tablero">
+
+  <section class="zona" id="zonaDisponibles" data-estado="disponible">
+    <h2>Disponibles (<span id="contadorDisponibles">{{disponibles.length}}</span>)</h2>
+    {{#each disponibles}}
+      {{> tarjeta}}
+    {{else}}
+      <p class="vacio">No hay celulares disponibles</p>
+    {{/each}}
+  </section>
+
+  <section class="zona" id="zonaVendidos" data-estado="vendido">
+    <h2>Vendidos (<span id="contadorVendidos">{{vendidos.length}}</span>)</h2>
+    {{#each vendidos}}
+      {{> tarjeta}}
+    {{else}}
+      <p class="vacio">Todavía no hay ventas</p>
+    {{/each}}
+  </section>
+
+</div>
+
+<form id="formEstado" method="POST">
+  <input type="hidden" name="estado" id="inputEstado">
+</form>
+
+<script src="/js/tablero.js"></script>

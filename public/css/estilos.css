@@ -1,0 +1,298 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #222;
+}
+
+/* ===== Encabezado ===== */
+.barra {
+  background-color: #353e50;
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.barra h1 {
+  font-size: 24px;
+  margin: 5px 0;
+}
+
+.barra nav a {
+  color: rgb(245, 243, 243);
+  text-decoration: none;
+  margin-left: 15px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.barra nav a:hover {
+  background-color: #35589e;
+}
+
+.contenido {
+  max-width: 950px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.instrucciones {
+  text-align: center;
+  color: #555;
+}
+
+/* ===== Botones ===== */
+.boton {
+  display: inline-block;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 5px;
+  background-color: #777;
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.boton:hover {
+  background-color: #555;
+}
+
+.boton:active {
+  transform: scale(0.95);
+}
+
+.boton.editar  { background-color: #2c7be5; }
+.boton.eliminar { background-color: #d9363e; }
+.boton.guardar { background-color: #1f9d55; }
+
+.mensaje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  animation: entrar 0.5s;
+}
+
+.mensaje.exito { background-color: #d4f4dd; color: #146c2e; }
+.mensaje.error { background-color: #fbd9da; color: #9b1c22; }
+
+.mensaje .cerrar {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.mensaje.ocultando {
+  animation: salir 0.4s forwards;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes salir {
+  from { opacity: 1; }
+  to   { opacity: 0; transform: translateX(40px); }
+}
+
+/* ===== Tablero ===== */
+.tablero {
+  display: flex;
+  gap: 20px;
+}
+
+.zona {
+  flex: 1;
+  min-height: 350px;
+  background-color: white;
+  border: 3px dashed #535252;
+  border-radius: 10px;
+  padding: 10px 15px;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.zona h2 {
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+#zonaVendidos h2 { color: #1f9d55; }
+
+.zona.encima {
+  background-color: #e3f0ff;
+  border-color: #2c7be5;
+}
+
+#zonaVendidos.encima {
+  background-color: #e0f6e8;
+  border-color: #1f9d55;
+}
+
+.vacio {
+  color: #999;
+  text-align: center;
+}
+
+/* ===== Tarjetas ===== */
+.tarjeta {
+  background-color: #fffbea;
+  border: 1px solid #ecc506ea;
+  border-left: 6px solid #0d21d4;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  cursor: grab;
+  animation: aparecer 0.5s;
+  transition: box-shadow 0.3s, transform 0.3s, opacity 0.3s;
+}
+
+.tarjeta:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+.tarjeta h3 { margin: 0 0 6px; }
+.tarjeta p  { margin: 3px 0; }
+
+.precio {
+  font-weight: bold;
+  font-size: 18px;
+  color: #1f3b73;
+}
+
+#zonaVendidos .tarjeta {
+  background-color: #eef9f1;
+  border-color: #9fd8b1;
+  border-left-color: #1f9d55;
+}
+
+#zonaVendidos .precio {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.tarjeta .acciones {
+  margin-top: 8px;
+}
+
+.tarjeta.arrastrando {
+  opacity: 0.4;
+}
+
+/* Mientras se guarda el cambio del drag and drop */
+.tarjeta.guardando {
+  animation: guardar 0.6s infinite alternate;
+}
+
+/* Tarjeta con la confirmación de eliminar abierta */
+.tarjeta.por-eliminar {
+  border-left-color: #d9363e;
+  background-color: #fff0f0;
+}
+
+.confirmar {
+  margin-top: 10px;
+  padding: 8px;
+  border-top: 1px solid #e5b5b7;
+  animation: aparecer 0.3s;
+}
+
+.confirmar p {
+  font-weight: bold;
+  color: #9b1c22;
+}
+
+.oculto {
+  display: none;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes guardar {
+  from { opacity: 1; }
+  to   { opacity: 0.5; }
+}
+
+/* ===== Formulario ===== */
+.caja-formulario {
+  max-width: 450px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 20px 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: aparecer 0.4s;
+}
+
+.caja-formulario label {
+  display: block;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.caja-formulario input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  margin-top: 4px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+
+.caja-formulario input:focus {
+  border-color: #2c7be5;
+  outline: none;
+}
+
+.caja-formulario input.invalido {
+  border-color: #d9363e;
+  animation: temblar 0.3s;
+}
+
+.error {
+  color: #d9363e;
+  font-size: 13px;
+}
+
+.caja-formulario .acciones {
+  margin-top: 20px;
+}
+
+.errores-servidor {
+  background-color: #fbd9da;
+  color: #9b1c22;
+  padding: 10px 10px 10px 30px;
+  border-radius: 6px;
+}
+
+@keyframes temblar {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-6px); }
+  75%  { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  margin: 30px 0 20px;
+}
+
+@media (max-width: 650px) {
+  .tablero { flex-direction: column; }
+}

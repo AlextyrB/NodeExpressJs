@@ -1,0 +1,20 @@
+<div class="tarjeta" id="cel{{id}}" draggable="true" data-id="{{id}}">
+  <h3>{{marca}} {{modelo}}</h3>
+  <p>Color: {{color}}</p>
+  <p>Almacenamiento: {{almacenamiento}} GB</p>
+  <p class="precio">${{precio}}</p>
+
+  <div class="acciones">
+    <a class="boton editar" href="/celulares/editar/{{id}}">Editar</a>
+    <button type="button" class="boton eliminar btn-eliminar">Eliminar</button>
+  </div>
+
+  <!-- Confirmación visible antes de eliminar -->
+  <div class="confirmar oculto">
+    <p>¿Eliminar este celular?</p>
+    <form method="POST" action="/celulares/eliminar/{{id}}">
+      <button type="submit" class="boton eliminar">Sí, eliminar</button>
+      <button type="button" class="boton btn-cancelar">Cancelar</button>
+    </form>
+  </div>
+</div>
