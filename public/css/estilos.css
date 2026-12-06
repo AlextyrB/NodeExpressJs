@@ -5,7 +5,6 @@ body {
   color: #222;
 }
 
-/* ===== Encabezado ===== */
 .barra {
   background-color: #353e50;
   color: white;
@@ -143,7 +142,6 @@ body {
   text-align: center;
 }
 
-/* ===== Tarjetas ===== */
 .tarjeta {
   background-color: #fffbea;
   border: 1px solid #ecc506ea;
@@ -189,12 +187,10 @@ body {
   opacity: 0.4;
 }
 
-/* Mientras se guarda el cambio del drag and drop */
 .tarjeta.guardando {
   animation: guardar 0.6s infinite alternate;
 }
 
-/* Tarjeta con la confirmación de eliminar abierta */
 .tarjeta.por-eliminar {
   border-left-color: #d9363e;
   background-color: #fff0f0;
@@ -226,7 +222,6 @@ body {
   to   { opacity: 0.5; }
 }
 
-/* ===== Formulario ===== */
 .caja-formulario {
   max-width: 450px;
   margin: 0 auto;

@@ -2,7 +2,6 @@ var express = require('express');
 var router = express.Router();
 var Celular = require('../models/celular');
 
-// Validaciones en el servidor (las mismas que en el navegador)
 function validar(datos) {
   var errores = [];
 
@@ -29,7 +28,6 @@ function validar(datos) {
   return errores;
 }
 
-// Toma solo los campos del formulario que nos interesan
 function leerFormulario(body) {
   return {
     marca: (body.marca || '').trim(),
@@ -40,7 +38,6 @@ function leerFormulario(body) {
   };
 }
 
-/* GET /celulares -> listado (tablero) */
 router.get('/', async function (req, res, next) {
   try {
     var celulares = await Celular.listar();
@@ -67,7 +64,6 @@ router.get('/', async function (req, res, next) {
   }
 });
 
-/* GET /celulares/nuevo -> formulario de alta */
 router.get('/nuevo', function (req, res) {
   res.render('formulario', {
     title: 'Nuevo celular',
@@ -77,7 +73,6 @@ router.get('/nuevo', function (req, res) {
   });
 });
 
-/* POST /celulares/nuevo -> guarda el nuevo celular */
 router.post('/nuevo', async function (req, res, next) {
   var datos = leerFormulario(req.body);
   var errores = validar(datos);
@@ -100,7 +95,6 @@ router.post('/nuevo', async function (req, res, next) {
   }
 });
 
-/* GET /celulares/editar/:id -> formulario con los datos cargados */
 router.get('/editar/:id', async function (req, res, next) {
   try {
     var celular = await Celular.buscarPorId(req.params.id);
@@ -118,7 +112,6 @@ router.get('/editar/:id', async function (req, res, next) {
   }
 });
 
-/* POST /celulares/editar/:id -> guarda los cambios */
 router.post('/editar/:id', async function (req, res, next) {
   var datos = leerFormulario(req.body);
   var errores = validar(datos);
@@ -142,7 +135,6 @@ router.post('/editar/:id', async function (req, res, next) {
   }
 });
 
-/* POST /celulares/eliminar/:id -> borra el celular */
 router.post('/eliminar/:id', async function (req, res, next) {
   try {
     await Celular.eliminar(req.params.id);
@@ -152,7 +144,6 @@ router.post('/eliminar/:id', async function (req, res, next) {
   }
 });
 
-/* POST /celulares/estado/:id -> cambia el estado (drag and drop) */
 router.post('/estado/:id', async function (req, res, next) {
   var estado = req.body.estado;
 

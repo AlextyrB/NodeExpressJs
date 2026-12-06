@@ -1,5 +1,3 @@
-// Validaciones del formulario antes de enviarlo al servidor
-
 let formCelular = document.getElementById("formCelular");
 
 let marca = document.getElementById("marca");
@@ -8,13 +6,11 @@ let color = document.getElementById("color");
 let almacenamiento = document.getElementById("almacenamiento");
 let precio = document.getElementById("precio");
 
-// Muestra el error debajo del campo y lo marca en rojo
 function mostrarError(campo, idError, texto) {
   document.getElementById(idError).textContent = texto;
   campo.classList.add("invalido");
 }
 
-// Limpia el error de un campo
 function limpiarError(campo, idError) {
   document.getElementById(idError).textContent = "";
   campo.classList.remove("invalido");
@@ -63,14 +59,12 @@ function validarFormulario() {
   return valido;
 }
 
-// submit: si hay errores no se envía el formulario
 formCelular.addEventListener("submit", (evento) => {
   if (!validarFormulario()) {
     evento.preventDefault();
   }
 });
 
-// input: al escribir en un campo se quita su error
 let campos = [marca, modelo, color, almacenamiento, precio];
 for (let i = 0; i < campos.length; i++) {
   campos[i].addEventListener("input", () => {
